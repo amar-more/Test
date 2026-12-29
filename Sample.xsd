@@ -1,90 +1,142 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
-            xmlns:nxsd="http://xmlns.oracle.com/pcbpel/nxsd"
-            xmlns:tns="http://xmlns.example.com/cbr/invoice" targetNamespace="http://xmlns.example.com/cbr/invoice"
-            elementFormDefault="qualified" attributeFormDefault="unqualified"
-            nxsd:version="NXSD" nxsd:stream="chars" nxsd:encoding="ISO-8859-1">
-
-  <xsd:element name="InvoiceFile">
-    <xsd:complexType>
-      <xsd:choice minOccurs="1" maxOccurs="unbounded" nxsd:choiceCondition="fixedLength" nxsd:length="2">
-        <xsd:element name="FileHeader" type="tns:FileHeaderType" nxsd:conditionValue="1U"/>
-        <xsd:element name="BatchHeader" type="tns:BatchHeaderType" nxsd:conditionValue="1B"/>
-        <xsd:element name="VendorName" type="tns:VendorNameType" nxsd:conditionValue="1D"/>
-        <xsd:element name="VendorAddress" type="tns:VendorAddressType" nxsd:conditionValue="1E"/>
-        <xsd:element name="BankDetails" type="tns:BankDetailsType" nxsd:conditionValue="1F"/>
-        <xsd:element name="InvoiceHeader" type="tns:InvoiceHeaderType" nxsd:conditionValue="1G"/>
-        <xsd:element name="InvoiceLine" type="tns:InvoiceLineType" nxsd:conditionValue="1N"/>
-      </xsd:choice>
-    </xsd:complexType>
-  </xsd:element>
-
-  <!-- 1U -->
-  <xsd:complexType name="FileHeaderType">
-    <xsd:sequence>
-      <xsd:element name="Rest" type="xsd:string" nxsd:style="terminated" nxsd:terminatedBy="${eol}"/>
-    </xsd:sequence>
-  </xsd:complexType>
-
-  <!-- 1B -->
-  <xsd:complexType name="BatchHeaderType">
-    <xsd:sequence>
-      <xsd:element name="Rest" type="xsd:string" nxsd:style="terminated" nxsd:terminatedBy="${eol}"/>
-    </xsd:sequence>
-  </xsd:complexType>
-
-  <!-- 1D -->
-  <xsd:complexType name="VendorNameType">
-    <xsd:sequence>
-      <xsd:element name="Skip1" type="xsd:string" nxsd:style="fixedLength" nxsd:length="11"/> <!-- 3-13 -->
-      <xsd:element name="VendorName" type="xsd:string" nxsd:style="fixedLength" nxsd:length="50" nxsd:padStyle="tail" nxsd:paddedBy=" "/> <!-- 14-63 -->
-      <xsd:element name="AddressLine1" type="xsd:string" nxsd:style="fixedLength" nxsd:length="44" nxsd:padStyle="tail" nxsd:paddedBy=" "/> <!-- 64-107 -->
-      <xsd:element name="Rest" type="xsd:string" nxsd:style="terminated" nxsd:terminatedBy="${eol}"/>
-    </xsd:sequence>
-  </xsd:complexType>
-
-  <!-- 1E -->
-  <xsd:complexType name="VendorAddressType">
-    <xsd:sequence>
-      <xsd:element name="Skip1" type="xsd:string" nxsd:style="fixedLength" nxsd:length="11"/> <!-- 3-13 -->
-      <xsd:element name="AddressLine2" type="xsd:string" nxsd:style="fixedLength" nxsd:length="44" nxsd:padStyle="tail" nxsd:paddedBy=" "/> <!-- 14-57 -->
-      <xsd:element name="City" type="xsd:string" nxsd:style="fixedLength" nxsd:length="36" nxsd:padStyle="tail" nxsd:paddedBy=" "/> <!-- 58-93 -->
-      <xsd:element name="PostCode" type="xsd:string" nxsd:style="fixedLength" nxsd:length="9" nxsd:padStyle="tail" nxsd:paddedBy=" "/> <!-- 94-102 -->
-      <xsd:element name="Rest" type="xsd:string" nxsd:style="terminated" nxsd:terminatedBy="${eol}"/>
-    </xsd:sequence>
-  </xsd:complexType>
-
-  <!-- 1F -->
-  <xsd:complexType name="BankDetailsType">
-    <xsd:sequence>
-      <xsd:element name="Rest" type="xsd:string" nxsd:style="terminated" nxsd:terminatedBy="${eol}"/>
-    </xsd:sequence>
-  </xsd:complexType>
-
-  <!-- 1G -->
-  <xsd:complexType name="InvoiceHeaderType">
-    <xsd:sequence>
-      <xsd:element name="Skip1" type="xsd:string" nxsd:style="fixedLength" nxsd:length="11"/> <!-- 3-13 -->
-      <xsd:element name="InvoiceType" type="xsd:string" nxsd:style="fixedLength" nxsd:length="1" nxsd:padStyle="tail" nxsd:paddedBy=" "/> <!-- 14-14 -->
-      <xsd:element name="Skip2" type="xsd:string" nxsd:style="fixedLength" nxsd:length="9"/> <!-- 15-23 -->
-      <xsd:element name="InvoiceNumber" type="xsd:string" nxsd:style="fixedLength" nxsd:length="16" nxsd:padStyle="tail" nxsd:paddedBy=" "/> <!-- 24-39 -->
-      <xsd:element name="Skip3" type="xsd:string" nxsd:style="fixedLength" nxsd:length="9"/> <!-- 40-48 -->
-      <xsd:element name="InvoiceDate" type="xsd:string" nxsd:style="fixedLength" nxsd:length="6" nxsd:padStyle="tail" nxsd:paddedBy=" "/> <!-- 49-54 -->
-      <xsd:element name="GrossAmount" type="xsd:string" nxsd:style="fixedLength" nxsd:length="15" nxsd:padStyle="tail" nxsd:paddedBy=" "/> <!-- 55-69 -->
-      <xsd:element name="Skip4" type="xsd:string" nxsd:style="fixedLength" nxsd:length="41"/> <!-- 70-110 -->
-      <xsd:element name="PaymentMethod" type="xsd:string" nxsd:style="fixedLength" nxsd:length="1" nxsd:padStyle="tail" nxsd:paddedBy=" "/> <!-- 111-111 -->
-      <xsd:element name="Rest" type="xsd:string" nxsd:style="terminated" nxsd:terminatedBy="${eol}"/>
-    </xsd:sequence>
-  </xsd:complexType>
-
-  <!-- 1N -->
-  <xsd:complexType name="InvoiceLineType">
-    <xsd:sequence>
-      <xsd:element name="Skip1" type="xsd:string" nxsd:style="fixedLength" nxsd:length="11"/> <!-- 3-13 -->
-      <xsd:element name="LineNumber" type="xsd:string" nxsd:style="fixedLength" nxsd:length="3" nxsd:padStyle="tail" nxsd:paddedBy=" "/> <!-- 14-16 -->
-      <xsd:element name="Skip2" type="xsd:string" nxsd:style="fixedLength" nxsd:length="67"/> <!-- 17-83 -->
-      <xsd:element name="LineAmount" type="xsd:string" nxsd:style="fixedLength" nxsd:length="15" nxsd:padStyle="tail" nxsd:paddedBy=" "/> <!-- 84-98 -->
-      <xsd:element name="Rest" type="xsd:string" nxsd:style="terminated" nxsd:terminatedBy="${eol}"/>
-    </xsd:sequence>
-  </xsd:complexType>
-</xsd:schema>
+<?xml version='1.0' encoding='UTF-8'?>
+<xs:schema xmlns:nxsd="http://xmlns.oracle.com/pcbpel/nxsd" xmlns:tns="http://example.com/CBRMillennium" xmlns:xs="http://www.w3.org/2001/XMLSchema"
+  targetNamespace="http://example.com/CBRMillennium" elementFormDefault="qualified" nxsd:version="NXSD" nxsd:stream="chars" nxsd:style="fixedLength" nxsd:encoding="ISO-8859-1">
+  <xs:element name="CBRMillenniumFile">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:choice minOccurs="0" maxOccurs="unbounded" nxsd:choiceCondition="${ValueTC}" nxsd:lookAhead="0" nxsd:scanLength="2" nxsd:assignTo="ValueTC">
+          <xs:element name="FileHeader" nxsd:conditionValue="1U">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="TransactionCode" type="xs:string" nxsd:style="fixedLength" nxsd:length="2"/>
+                <xs:element name="Filler0" type="xs:string" nxsd:style="fixedLength" nxsd:length="10"/>
+                <xs:element name="GrandTotalAmt" type="xs:string" nxsd:style="fixedLength" nxsd:length="17"/>
+                <xs:element name="Filler1" type="xs:string" nxsd:style="fixedLength" nxsd:length="41"/>
+                <xs:element name="Initials" type="xs:string" nxsd:style="fixedLength" nxsd:length="3"/>
+                <xs:element name="Filler2" type="xs:string" nxsd:style="fixedLength" nxsd:length="2"/>
+                <xs:element name="UnitechFileId" type="xs:string" nxsd:style="fixedLength" nxsd:length="19"/>
+                <xs:element name="UnitechFileDate" type="xs:string" nxsd:style="fixedLength" nxsd:length="8"/>
+                <xs:element name="UnitechFileTime" type="xs:string" nxsd:style="fixedLength" nxsd:length="6"/>
+                <xs:element name="UnitechFileSeq" type="xs:string" nxsd:style="fixedLength" nxsd:length="7"/>
+                <xs:element name="UnitechFileRecTot" type="xs:string" nxsd:style="fixedLength" nxsd:length="7"/>
+                <xs:element name="Filler3" type="xs:string" nxsd:style="fixedLength" nxsd:length="108"/>
+                <xs:element name="SortFields" type="xs:string" nxsd:style="terminated" nxsd:length="10" nxsd:terminatedBy="${eol}"/>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="BatchHeader" nxsd:conditionValue="1B">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="TransactionCode" type="xs:string" nxsd:style="fixedLength" nxsd:length="2"/>
+                <xs:element name="BatchPrefix" type="xs:string" nxsd:style="fixedLength" nxsd:length="3"/>
+                <xs:element name="BatchDay" type="xs:string" nxsd:style="fixedLength" nxsd:length="2"/>
+                <xs:element name="Corp" type="xs:string" nxsd:style="fixedLength" nxsd:length="2"/>
+                <xs:element name="SubCorp" type="xs:string" nxsd:style="fixedLength" nxsd:length="3"/>
+                <xs:element name="BatchAmt" type="xs:string" nxsd:style="fixedLength" nxsd:length="17"/>
+                <xs:element name="Filler1" type="xs:string" nxsd:style="fixedLength" nxsd:length="41"/>
+                <xs:element name="Initials" type="xs:string" nxsd:style="fixedLength" nxsd:length="3"/>
+                <xs:element name="Filler2" type="xs:string" nxsd:style="fixedLength" nxsd:length="2"/>
+                <xs:element name="UnitechFileId" type="xs:string" nxsd:style="fixedLength" nxsd:length="19"/>
+                <xs:element name="UnitechFileDate" type="xs:string" nxsd:style="fixedLength" nxsd:length="8"/>
+                <xs:element name="UnitechFileTime" type="xs:string" nxsd:style="fixedLength" nxsd:length="6"/>
+                <xs:element name="UnitechFileSeq" type="xs:string" nxsd:style="fixedLength" nxsd:length="7"/>
+                <xs:element name="UnitechFileRecTot" type="xs:string" nxsd:style="fixedLength" nxsd:length="7"/>
+                <xs:element name="Filler3" type="xs:string" nxsd:style="fixedLength" nxsd:length="108"/>
+                <xs:element name="SortFields" type="xs:string" nxsd:style="terminated" nxsd:length="10" nxsd:terminatedBy="${eol}"/>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="VendorAddress" nxsd:conditionValue="1D">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="TransactionCode" type="xs:string" nxsd:style="fixedLength" nxsd:length="2"/>
+                <xs:element name="BatchPrefix" type="xs:string" nxsd:style="fixedLength" nxsd:length="3"/>
+                <xs:element name="BatchDay" type="xs:string" nxsd:style="fixedLength" nxsd:length="2"/>
+                <xs:element name="CorpCode" type="xs:string" nxsd:style="fixedLength" nxsd:length="6"/>
+                <xs:element name="VendorName" type="xs:string" nxsd:style="fixedLength" nxsd:length="50"/>
+                <xs:element name="AddrLine1" type="xs:string" nxsd:style="fixedLength" nxsd:length="44"/>
+                <xs:element name="Filler2" type="xs:string" nxsd:style="fixedLength" nxsd:length="123"/>
+                <xs:element name="SortFields" type="xs:string" nxsd:style="terminated" nxsd:length="10" nxsd:terminatedBy="${eol}"/>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="AddressDetails" nxsd:conditionValue="1E">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="TransactionCode" type="xs:string" nxsd:style="fixedLength" nxsd:length="2"/>
+                <xs:element name="BatchPrefix" type="xs:string" nxsd:style="fixedLength" nxsd:length="3"/>
+                <xs:element name="BatchDay" type="xs:string" nxsd:style="fixedLength" nxsd:length="2"/>
+                <xs:element name="CorpCode" type="xs:string" nxsd:style="fixedLength" nxsd:length="6"/>
+                <xs:element name="AddrLine2" type="xs:string" nxsd:style="fixedLength" nxsd:length="44"/>
+                <xs:element name="AddrLine3" type="xs:string" nxsd:style="fixedLength" nxsd:length="36"/>
+                <xs:element name="PostCode" type="xs:string" nxsd:style="fixedLength" nxsd:length="9"/>
+                <xs:element name="Filler2" type="xs:string" nxsd:style="fixedLength" nxsd:length="128"/>
+                <xs:element name="SortFields" type="xs:string" nxsd:style="terminated" nxsd:length="10" nxsd:terminatedBy="${eol}"/>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="VendorBankDetails" nxsd:conditionValue="1F">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="TransactionCode" type="xs:string" nxsd:style="fixedLength" nxsd:length="2"/>
+                <xs:element name="BatchPrefix" type="xs:string" nxsd:style="fixedLength" nxsd:length="3"/>
+                <xs:element name="BatchDay" type="xs:string" nxsd:style="fixedLength" nxsd:length="2"/>
+                <xs:element name="CorpCode" type="xs:string" nxsd:style="fixedLength" nxsd:length="8"/>
+                <xs:element name="BankTitle" type="xs:string" nxsd:style="fixedLength" nxsd:length="40"/>
+                <xs:element name="BankAddr2" type="xs:string" nxsd:style="fixedLength" nxsd:length="40"/>
+                <xs:element name="BankAddr3" type="xs:string" nxsd:style="fixedLength" nxsd:length="40"/>
+                <xs:element name="BankAddr4" type="xs:string" nxsd:style="fixedLength" nxsd:length="40"/>
+                <xs:element name="BankPostCode" type="xs:string" nxsd:style="fixedLength" nxsd:length="9"/>
+                <xs:element name="BankSortCode" type="xs:string" nxsd:style="fixedLength" nxsd:length="10"/>
+                <xs:element name="BankAccount" type="xs:string" nxsd:style="fixedLength" nxsd:length="35"/>
+                <xs:element name="Filler2" type="xs:string" nxsd:style="fixedLength" nxsd:length="1"/>
+                <xs:element name="SortFields" type="xs:string" nxsd:style="terminated" nxsd:length="10" nxsd:terminatedBy="${eol}"/>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="InvoiceHeader" nxsd:conditionValue="1G">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="TransactionCode" type="xs:string" nxsd:style="fixedLength" nxsd:length="2"/>
+                <xs:element name="BatchPrefix" type="xs:string" nxsd:style="fixedLength" nxsd:length="3"/>
+                <xs:element name="BatchDay" type="xs:string" nxsd:style="fixedLength" nxsd:length="2"/>
+                <xs:element name="CorpCode" type="xs:string" nxsd:style="fixedLength" nxsd:length="6"/>
+                <xs:element name="InvoiceType" type="xs:string" nxsd:style="fixedLength" nxsd:length="1"/>
+                <xs:element name="Vendor" type="xs:string" nxsd:style="fixedLength" nxsd:length="9"/>
+                <xs:element name="InvoiceNumber" type="xs:string" nxsd:style="fixedLength" nxsd:length="16"/>
+                <xs:element name="Filler3" type="xs:string" nxsd:style="fixedLength" nxsd:length="9"/>
+                <xs:element name="InvoiceDate" type="xs:string" nxsd:style="fixedLength" nxsd:length="6"/>
+                <xs:element name="GrossAmount" type="xs:string" nxsd:style="fixedLength" nxsd:length="15"/>
+                <xs:element name="Filler4" type="xs:string" nxsd:style="fixedLength" nxsd:length="41"/>
+                <xs:element name="PaymentMethod" type="xs:string" nxsd:style="fixedLength" nxsd:length="1"/>
+                <xs:element name="SeparateHandle" type="xs:string" nxsd:style="fixedLength" nxsd:length="1"/>
+                <xs:element name="Filler5" type="xs:string" nxsd:style="fixedLength" nxsd:length="118"/>
+                <xs:element name="SortFields" type="xs:string" nxsd:style="terminated" nxsd:length="10" nxsd:terminatedBy="${eol}"/>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="LineAndDistribution" nxsd:conditionValue="1N">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="TransactionCode" type="xs:string" nxsd:style="fixedLength" nxsd:length="2"/>
+                <xs:element name="BatchPrefix" type="xs:string" nxsd:style="fixedLength" nxsd:length="3"/>
+                <xs:element name="BatchDay" type="xs:string" nxsd:style="fixedLength" nxsd:length="2"/>
+                <xs:element name="CorpCode" type="xs:string" nxsd:style="fixedLength" nxsd:length="6"/>
+                <xs:element name="LineNumber" type="xs:string" nxsd:style="fixedLength" nxsd:length="3"/>
+                <xs:element name="SeqNo" type="xs:string" nxsd:style="fixedLength" nxsd:length="1"/>
+                <xs:element name="Filler2" type="xs:string" nxsd:style="fixedLength" nxsd:length="5"/>
+                <xs:element name="CardNumber" type="xs:string" nxsd:style="fixedLength" nxsd:length="15"/>
+                <xs:element name="Filler3" type="xs:string" nxsd:style="fixedLength" nxsd:length="46"/>
+                <xs:element name="LineAmount" type="xs:string" nxsd:style="fixedLength" nxsd:length="15"/>
+                <xs:element name="Filler4" type="xs:string" nxsd:style="fixedLength" nxsd:length="3"/>
+                <xs:element name="LineDesc" type="xs:string" nxsd:style="fixedLength" nxsd:length="16"/>
+                <xs:element name="Filler5" type="xs:string" nxsd:style="fixedLength" nxsd:length="113"/>
+                <xs:element name="SortFields" type="xs:string" nxsd:style="terminated" nxsd:length="10" nxsd:terminatedBy="${eol}"/>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
